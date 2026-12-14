@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MemberMAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MemberMAUI"
+    Title="FitPulse"
+    BackgroundColor="#FFF0F0"
+    Shell.BackgroundColor="#FFE8E8"
+    Shell.TabBarIsVisible="False">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="16" VerticalOptions="Center" Padding="12,0">
+            <Label Text="FitPulse"
+                   FontFamily="Segoe UI"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#4F252A"
+                   Margin="0,0,8,0"
+                   VerticalOptions="Center" />
+
+            <Label Text="Log ind"
+                   FontSize="16"
+                   TextColor="#4F252A"
+                   Padding="8,0"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogIndTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Text="Holdplan"
+                   FontSize="16"
+                   TextColor="#4F252A"
+                   Padding="8,0"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHoldplanTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Text="Mine bookinger"
+                   FontSize="16"
+                   TextColor="#4F252A"
+                   Padding="8,0"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMineBookingerTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <TabBar>
+        <ShellContent
+            Title="Log ind"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Holdplan"
+            ContentTemplate="{DataTemplate local:ClassesPage}"
+            Route="ClassesPage" />
+
+        <ShellContent
+            Title="Mine bookinger"
+            ContentTemplate="{DataTemplate local:MyBookingsPage}"
+            Route="MyBookingsPage" />
+    </TabBar>
+
+</Shell>

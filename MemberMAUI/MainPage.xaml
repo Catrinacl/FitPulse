@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MemberMAUI.MainPage"
+             Title="Log ind"
+             BackgroundColor="#FFF0F0">
+
+    <VerticalStackLayout Padding="30" Spacing="15" MaximumWidthRequest="450" VerticalOptions="Center">
+
+        <Label Text="FitPulse Medlemsapp"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#4F252A" />
+
+        <Border BackgroundColor="#FFE8E8"
+                Stroke="#4F252A"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="24">
+
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Indtast dit medlemsnummer for at se og booke hold"
+                       FontSize="15"
+                       TextColor="#4F252A" />
+
+                <Entry x:Name="MemberNumberEntry"
+                       Placeholder="Medlemsnummer (fx 1001)"
+                       BackgroundColor="#FFF0F0"
+                       TextColor="#4F252A"
+                       PlaceholderColor="#4F252A"
+                       ClearButtonVisibility="WhileEditing" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Button x:Name="LoginButton"
+                            Text="Log ind"
+                            BackgroundColor="#3B5242"
+                            TextColor="#FFF0F0"
+                            CornerRadius="12"
+                            Clicked="OnLoginClicked" />
+
+                    <Button x:Name="LogoutButton"
+                            Text="Log ud"
+                            BackgroundColor="Transparent"
+                            BorderColor="#4F252A"
+                            BorderWidth="1"
+                            TextColor="#4F252A"
+                            CornerRadius="12"
+                            IsVisible="False"
+                            Clicked="OnLogoutClicked" />
+                </HorizontalStackLayout>
+
+                <Label x:Name="StatusLabel"
+                       FontSize="15"
+                       TextColor="#4F252A" />
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

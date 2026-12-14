@@ -1,0 +1,92 @@
+﻿@model DTO.FitnessClassDTO
+
+@{
+    ViewData["Title"] = "Holddetaljer og fremmøde";
+    var participants = ViewBag.Participants as List<DTO.BookingDTO>;
+}
+
+<style>
+    body {
+        background-color: #FFF0F0;
+    }
+
+    .hover-green:hover {
+        background-color: #2B3D31 !important;
+        border-color: #2B3D31 !important;
+        color: #FFF0F0 !important;
+    }
+
+    .hover-plum:hover {
+        background-color: #4F252A !important;
+        border-color: #4F252A !important;
+        color: #FFF0F0 !important;
+    }
+</style>
+
+<div class="mb-4 p-3" style="background-color: #FFE8E8; border: 1px solid #4F252A; border-radius: 12px; color: #4F252A;">
+    <h2 style="color: #4F252A;">@Model.ClassTypeName</h2>
+    <p class="mb-1"><strong>Tidspunkt:</strong> @Model.StartTime.ToString("dd-MM-yyyy HH:mm") - @Model.EndTime.ToString("HH:mm")</p>
+    <p class="mb-1"><strong>Instruktør:</strong> @Model.InstructorName | <strong>Sal:</strong> @Model.Room</p>
+    <p class="mb-0"><strong>Tilmeldte:</strong> @Model.BookedCount / @Model.MaxCapacity</p>
+</div>
+
+<h4 class="mb-3" style="color: #4F252A;">Tilmeldte medlemmer & Check-in</h4>
+
+@if (participants == null || !participants.Any())
+{
+    <div class="alert" style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A; border-radius: 12px;">Ingen medlemmer er tilmeldt dette hold endnu.</div>
+}
+else
+{
+    <div class="mb-3" style="border-radius: 12px; overflow: hidden; border: 1px solid #4F252A;">
+        <table class="table mb-0" style="color: #4F252A;">
+            <thead>
+                <tr>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Medlemsnr.</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Navn</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Tilmeldt tidspunkt</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Status</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Fremmøde</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var booking in participants)
+                {
+                    <tr>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@booking.MemberNumber</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@booking.MemberName</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@booking.BookingTime.ToString("dd-MM-yyyy HH:mm")</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">
+                            @if (booking.IsCheckedIn)
+                            {
+                                <span class="badge" style="background-color: #3B5242; color: #FFF0F0; border-radius: 12px; padding: 6px 10px;">Tjekket ind</span>
+                            }
+                            else
+                            {
+                                <span class="badge" style="background-color: #FFF0F0; color: #4F252A; border: 1px solid #4F252A; border-radius: 12px; padding: 6px 10px;">Ikke mødt</span>
+                            }
+                        </td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">
+                            <form asp-action="CheckIn" method="post" class="d-inline">
+                                <input type="hidden" name="bookingId" value="@booking.Id" />
+                                <input type="hidden" name="fitnessClassId" value="@Model.Id" />
+                                @if (booking.IsCheckedIn)
+                                {
+                                    <input type="hidden" name="isCheckedIn" value="false" />
+                                    <button type="submit" class="btn btn-sm hover-plum" style="border-color: #4F252A; color: #4F252A; border-radius: 12px;">Fortryd check-in</button>
+                                }
+                                else
+                                {
+                                    <input type="hidden" name="isCheckedIn" value="true" />
+                                    <button type="submit" class="btn btn-sm hover-green" style="background-color: #3B5242; border-color: #3B5242; color: #FFF0F0; border-radius: 12px;">Registrer fremmøde</button>
+                                }
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a asp-action="Index" class="btn hover-plum" style="border-color: #4F252A; color: #4F252A; border-radius: 12px;">Tilbage til holdplan</a>

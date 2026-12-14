@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="AdminMVC/AdminMVC.csproj" />
+  <Project Path="BusinessLogic/BusinessLogic.csproj" />
+  <Project Path="DataAccess/DataAccess.csproj" />
+  <Project Path="DTO/DTO.csproj" />
+  <Project Path="FitPulseAPI/FitPulseAPI.csproj" />
+  <Project Path="MemberMAUI/MemberMAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

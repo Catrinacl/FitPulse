@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MemberMAUI.MyBookingsPage"
+             Title="Mine bookinger"
+             BackgroundColor="#FFF0F0">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Label Text="Min Profil &amp; Mine Bookinger"
+                   FontFamily="Segoe UI"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#4F252A" />
+
+            <!-- Profilboks -->
+            <Border BackgroundColor="#FFE8E8"
+                    Stroke="#4F252A"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="18,14">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="MemberHeaderLabel"
+                           Text="Log ind for at se din profil og dine bookinger."
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#4F252A" />
+                    <Label x:Name="MemberDetailsLabel"
+                           Text=""
+                           FontSize="14"
+                           TextColor="#4F252A" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kommende bookinger -->
+            <Label Text="Kommende hold"
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#4F252A" />
+
+            <Border BackgroundColor="#FFE8E8"
+                    Stroke="#4F252A"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12">
+
+                <Grid RowDefinitions="Auto,Auto">
+                    <Grid Grid.Row="0"
+                          BackgroundColor="#4F252A"
+                          Padding="15,12"
+                          ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,120">
+                        <Label Grid.Column="0" Text="Dato og tid" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="Hold" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="Instruktør" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="3" Text="Sal" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="4" Text="" />
+                    </Grid>
+
+                    <CollectionView x:Name="UpcomingBookingsCollectionView" Grid.Row="1">
+                        <CollectionView.EmptyView>
+                            <Label Text="Du har ingen kommende bookinger."
+                                   HorizontalOptions="Center"
+                                   TextColor="#4F252A"
+                                   Padding="18" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout BackgroundColor="#FFE8E8">
+                                    <Grid Padding="15,12"
+                                          ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,120"
+                                          VerticalOptions="Center">
+
+                                        <Label Grid.Column="0" TextColor="#4F252A" VerticalOptions="Center">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding ClassStartTime, StringFormat='{0:dd-MM-yyyy HH:mm}'}" TextColor="#4F252A" />
+                                                    <Span Text=" - " TextColor="#4F252A" />
+                                                    <Span Text="{Binding ClassEndTime, StringFormat='{0:HH:mm}'}" TextColor="#4F252A" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label Grid.Column="1" Text="{Binding ClassTypeName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding InstructorName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                        <Label Grid.Column="3" Text="{Binding Room}" TextColor="#4F252A" VerticalOptions="Center" />
+
+                                        <Button Grid.Column="4"
+                                                Text="Afmeld"
+                                                BackgroundColor="#4F252A"
+                                                TextColor="#FFF0F0"
+                                                CornerRadius="12"
+                                                Padding="12,6"
+                                                VerticalOptions="Center"
+                                                CommandParameter="{Binding Id}"
+                                                Clicked="OnCancelClicked" />
+                                    </Grid>
+
+                                    <BoxView HeightRequest="1" BackgroundColor="#4F252A" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+
+            <!-- Historik over gennemførte hold -->
+            <Label Text="Historik (gennemførte hold)"
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#4F252A"
+                   Margin="0,8,0,0" />
+
+            <Border BackgroundColor="#FFE8E8"
+                    Stroke="#4F252A"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12">
+
+                <Grid RowDefinitions="Auto,Auto">
+                    <Grid Grid.Row="0"
+                          BackgroundColor="#4F252A"
+                          Padding="15,12"
+                          ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,0.8*">
+                        <Label Grid.Column="0" Text="Dato og tid" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="Hold" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="Instruktør" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="3" Text="Sal" TextColor="#FFF0F0" FontAttributes="Bold" />
+                        <Label Grid.Column="4" Text="Check-in" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    </Grid>
+
+                    <CollectionView x:Name="PastBookingsCollectionView" Grid.Row="1">
+                        <CollectionView.EmptyView>
+                            <Label Text="Ingen tidligere hold i historikken."
+                                   HorizontalOptions="Center"
+                                   TextColor="#4F252A"
+                                   Padding="18" />
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout BackgroundColor="#FFE8E8">
+                                    <Grid Padding="15,12"
+                                          ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,0.8*"
+                                          VerticalOptions="Center">
+
+                                        <Label Grid.Column="0" TextColor="#4F252A" VerticalOptions="Center">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding ClassStartTime, StringFormat='{0:dd-MM-yyyy HH:mm}'}" TextColor="#4F252A" />
+                                                    <Span Text=" - " TextColor="#4F252A" />
+                                                    <Span Text="{Binding ClassEndTime, StringFormat='{0:HH:mm}'}" TextColor="#4F252A" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label Grid.Column="1" Text="{Binding ClassTypeName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                        <Label Grid.Column="2" Text="{Binding InstructorName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                        <Label Grid.Column="3" Text="{Binding Room}" TextColor="#4F252A" VerticalOptions="Center" />
+                                        <CheckBox Grid.Column="4"
+                                                  IsChecked="{Binding IsCheckedIn}"
+                                                  IsEnabled="False"
+                                                  Color="#3B5242"
+                                                  VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <BoxView HeightRequest="1" BackgroundColor="#4F252A" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

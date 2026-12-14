@@ -1,0 +1,70 @@
+﻿@model DTO.InstructorDTO
+
+@{
+    ViewData["Title"] = "Instruktørdetaljer";
+    var assignedClasses = ViewBag.AssignedClasses as List<DTO.FitnessClassDTO>;
+}
+
+<style>
+    body {
+        background-color: #FFF0F0;
+    }
+
+    .hover-plum:hover {
+        background-color: #4F252A !important;
+        border-color: #4F252A !important;
+        color: #FFF0F0 !important;
+    }
+</style>
+
+<div class="mb-4 p-3" style="background-color: #FFE8E8; border: 1px solid #4F252A; border-radius: 12px; color: #4F252A;">
+    <h2 style="color: #4F252A;">@Model.Name</h2>
+    <p class="mb-1"><strong>E-mail:</strong> @Model.Email</p>
+    <p class="mb-1"><strong>Specialer:</strong> @Model.Specialties</p>
+    <p class="mb-0">
+        <strong>Status:</strong>
+        @if (Model.IsActive)
+        {
+            <span class="badge" style="background-color: #3B5242; color: #FFF0F0; border-radius: 12px; padding: 6px 10px;">Aktiv</span>
+        }
+        else
+        {
+            <span class="badge" style="background-color: #FFF0F0; color: #4F252A; border: 1px solid #4F252A; border-radius: 12px; padding: 6px 10px;">Deaktiveret</span>
+        }
+    </p>
+</div>
+
+<h4 class="mb-3" style="color: #4F252A;">Tilknyttede hold</h4>
+
+@if (assignedClasses == null || !assignedClasses.Any())
+{
+    <div class="alert" style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A; border-radius: 12px;">Denne instruktør er endnu ikke tilknyttet nogen hold.</div>
+}
+else
+{
+    <div class="mb-3" style="border-radius: 12px; overflow: hidden; border: 1px solid #4F252A;">
+        <table class="table mb-0" style="color: #4F252A;">
+            <thead>
+                <tr>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Dato og tid</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Holdtype</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Sal</th>
+                    <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Tilmeldte</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var fc in assignedClasses)
+                {
+                    <tr>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@fc.StartTime.ToString("dd-MM-yyyy HH:mm") - @fc.EndTime.ToString("HH:mm")</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@fc.ClassTypeName</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@fc.Room</td>
+                        <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@fc.BookedCount / @fc.MaxCapacity</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a asp-action="Index" class="btn hover-plum" style="border-color: #4F252A; color: #4F252A; border-radius: 12px;">Tilbage til oversigt</a>

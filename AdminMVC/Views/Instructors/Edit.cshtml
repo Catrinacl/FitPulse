@@ -1,0 +1,65 @@
+﻿@model DTO.InstructorDTO
+
+@{
+    ViewData["Title"] = "Rediger instruktør";
+}
+
+<style>
+    body {
+        background-color: #FFF0F0;
+    }
+
+    .hover-green:hover {
+        background-color: #2B3D31 !important;
+        border-color: #2B3D31 !important;
+        color: #FFF0F0 !important;
+    }
+
+    .hover-plum:hover {
+        background-color: #4F252A !important;
+        border-color: #4F252A !important;
+        color: #FFF0F0 !important;
+    }
+
+    .form-check-input:checked {
+        background-color: #3B5242 !important;
+        border-color: #3B5242 !important;
+    }
+</style>
+
+<h2 class="mb-3" style="color: #4F252A;">Rediger instruktør</h2>
+
+<form asp-action="Edit" method="post" class="col-md-6 p-4" style="background-color: #FFE8E8; border: 1px solid #4F252A; border-radius: 12px;">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="mb-3" style="color: #4F252A;"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label" style="color: #4F252A; font-weight: 500;">Navn</label>
+        <input asp-for="Name" class="form-control" style="background-color: #FFF0F0; border-color: #4F252A; color: #4F252A; border-radius: 12px;" />
+        <span asp-validation-for="Name" style="color: #4F252A;"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label" style="color: #4F252A; font-weight: 500;">E-mail</label>
+        <input asp-for="Email" class="form-control" style="background-color: #FFF0F0; border-color: #4F252A; color: #4F252A; border-radius: 12px;" />
+        <span asp-validation-for="Email" style="color: #4F252A;"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Specialties" class="form-label" style="color: #4F252A; font-weight: 500;">Specialer</label>
+        <input asp-for="Specialties" class="form-control" style="background-color: #FFF0F0; border-color: #4F252A; color: #4F252A; border-radius: 12px;" />
+        <span asp-validation-for="Specialties" style="color: #4F252A;"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" style="border-color: #4F252A;" />
+        <label asp-for="IsActive" class="form-check-label" style="color: #4F252A; font-weight: 500;">Aktiv instruktør</label>
+    </div>
+
+    <button type="submit" class="btn hover-green" style="background-color: #3B5242; border-color: #3B5242; color: #FFF0F0; border-radius: 12px;">Gem ændringer</button>
+    <a asp-action="Index" class="btn hover-plum" style="border-color: #4F252A; color: #4F252A; border-radius: 12px;">Annuller</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MemberMAUI.ClassesPage"
+             Title="Kommende hold"
+             BackgroundColor="#FFF0F0">
+
+    <Grid RowDefinitions="Auto,*" Padding="25" RowSpacing="15">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Label Grid.Column="0"
+                   Text="Kommende hold"
+                   FontFamily="Segoe UI"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#4F252A"
+                   VerticalOptions="Center" />
+
+            <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="4" VerticalOptions="End">
+                    <Label Text="Dato"
+                           FontSize="14"
+                           TextColor="#4F252A" />
+                    <DatePicker x:Name="ClassDatePicker"
+                                Format="dd-MM-yyyy"
+                                HeightRequest="40"
+                                BackgroundColor="#FFE8E8"
+                                TextColor="#4F252A"
+                                DateSelected="OnDateSelected" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4" VerticalOptions="End">
+                    <Label Text="Holdtype"
+                           FontSize="14"
+                           TextColor="#4F252A" />
+                    <Picker x:Name="ClassTypePicker"
+                            HeightRequest="40"
+                            BackgroundColor="#FFE8E8"
+                            TextColor="#4F252A"
+                            ItemDisplayBinding="{Binding Name}"
+                            WidthRequest="180" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4" VerticalOptions="End">
+                    <Label Text="Instruktør"
+                           FontSize="14"
+                           TextColor="#4F252A" />
+                    <Picker x:Name="InstructorPicker"
+                            HeightRequest="40"
+                            BackgroundColor="#FFE8E8"
+                            TextColor="#4F252A"
+                            ItemDisplayBinding="{Binding Name}"
+                            WidthRequest="180" />
+                </VerticalStackLayout>
+
+                <Button Text="Filtrer"
+                        HeightRequest="40"
+                        BackgroundColor="#3B5242"
+                        TextColor="#FFF0F0"
+                        CornerRadius="12"
+                        VerticalOptions="End"
+                        Clicked="OnFilterClicked" />
+
+                <Button Text="Nulstil"
+                        HeightRequest="40"
+                        BackgroundColor="Transparent"
+                        BorderColor="#3B5242"
+                        BorderWidth="1"
+                        TextColor="#3B5242"
+                        CornerRadius="12"
+                        VerticalOptions="End"
+                        Clicked="OnResetClicked" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#FFE8E8"
+                Stroke="#4F252A"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12">
+
+            <Grid RowDefinitions="Auto,*">
+
+                <Grid Grid.Row="0"
+                      BackgroundColor="#4F252A"
+                      Padding="15,12"
+                      ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,0.8*,120">
+                    <Label Grid.Column="0" Text="Dato og tid" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="Hold" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    <Label Grid.Column="2" Text="Instruktør" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    <Label Grid.Column="3" Text="Sal" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    <Label Grid.Column="4" Text="Tilmeldte" TextColor="#FFF0F0" FontAttributes="Bold" />
+                    <Label Grid.Column="5" Text="" />
+                </Grid>
+
+                <CollectionView x:Name="ClassesCollectionView" Grid.Row="1">
+                    <CollectionView.EmptyView>
+                        <Label Text="Ingen kommende hold fundet."
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="#4F252A"
+                               Padding="20" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout BackgroundColor="#FFE8E8">
+                                <Grid Padding="15,12"
+                                      ColumnDefinitions="1.4*,1.2*,1.2*,0.8*,0.8*,120"
+                                      VerticalOptions="Center">
+
+                                    <Label Grid.Column="0" TextColor="#4F252A" VerticalOptions="Center">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding StartTime, StringFormat='{0:dd-MM-yyyy HH:mm}'}" TextColor="#4F252A" />
+                                                <Span Text=" - " TextColor="#4F252A" />
+                                                <Span Text="{Binding EndTime, StringFormat='{0:HH:mm}'}" TextColor="#4F252A" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label Grid.Column="1" Text="{Binding ClassTypeName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding InstructorName}" TextColor="#4F252A" VerticalOptions="Center" />
+                                    <Label Grid.Column="3" Text="{Binding Room}" TextColor="#4F252A" VerticalOptions="Center" />
+
+                                    <Label Grid.Column="4" TextColor="#4F252A" VerticalOptions="Center">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding BookedCount}" TextColor="#4F252A" />
+                                                <Span Text=" / " TextColor="#4F252A" />
+                                                <Span Text="{Binding MaxCapacity}" TextColor="#4F252A" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Button Grid.Column="5"
+                                            Text="Book hold"
+                                            BackgroundColor="#3B5242"
+                                            TextColor="#FFF0F0"
+                                            CornerRadius="12"
+                                            Padding="12,6"
+                                            VerticalOptions="Center"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnBookClicked" />
+                                </Grid>
+
+                                <BoxView HeightRequest="1" BackgroundColor="#4F252A" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

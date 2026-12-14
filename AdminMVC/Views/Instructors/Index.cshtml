@@ -1,0 +1,82 @@
+﻿@model List<DTO.InstructorDTO>
+
+@{
+    ViewData["Title"] = "Instruktører";
+}
+
+<style>
+    body {
+        background-color: #FFF0F0;
+    }
+
+    .hover-green:hover {
+        background-color: #2B3D31 !important;
+        border-color: #2B3D31 !important;
+        color: #FFF0F0 !important;
+    }
+
+    .hover-plum:hover {
+        background-color: #4F252A !important;
+        border-color: #4F252A !important;
+        color: #FFF0F0 !important;
+    }
+
+    .hover-plum-dark:hover {
+        background-color: #38191D !important;
+        border-color: #38191D !important;
+        color: #FFF0F0 !important;
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 style="color: #4F252A;">Instruktører</h2>
+    <a asp-action="Create" class="btn hover-green" style="background-color: #3B5242; border-color: #3B5242; color: #FFF0F0; border-radius: 12px;">+ Opret instruktør</a>
+</div>
+
+<div style="border-radius: 12px; overflow: hidden; border: 1px solid #4F252A;">
+    <table class="table mb-0" style="color: #4F252A;">
+        <thead>
+            <tr>
+                <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Navn</th>
+                <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">E-mail</th>
+                <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Kompetencer / Specialer</th>
+                <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Status</th>
+                <th style="background-color: #4F252A; color: #FFF0F0; border-color: #4F252A;">Handlinger</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@item.Name</td>
+                    <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@item.Email</td>
+                    <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">@item.Specialties</td>
+                    <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">
+                        @if (item.IsActive)
+                        {
+                            <span class="badge" style="background-color: #3B5242; color: #FFF0F0; border-radius: 12px; padding: 6px 10px;">Aktiv</span>
+                        }
+                        else
+                        {
+                            <span class="badge" style="background-color: #FFF0F0; color: #4F252A; border: 1px solid #4F252A; border-radius: 12px; padding: 6px 10px;">Deaktiveret</span>
+                        }
+                    </td>
+                    <td style="background-color: #FFE8E8; color: #4F252A; border-color: #4F252A;">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm hover-green" style="border-color: #3B5242; color: #3B5242; border-radius: 12px;">Hold & Detaljer</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm hover-plum" style="border-color: #4F252A; color: #4F252A; border-radius: 12px;">Rediger</a>
+
+                        @if (item.IsActive)
+                        {
+                            <form asp-action="Deactivate" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm hover-plum-dark" style="background-color: #4F252A; border-color: #4F252A; color: #FFF0F0; border-radius: 12px;"
+                                        onclick="return confirm('Er du sikker på, at du vil deaktivere denne instruktør?');">
+                                    Deaktiver
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
